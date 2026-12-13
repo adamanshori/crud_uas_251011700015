@@ -97,7 +97,7 @@ Ikuti pola deploy Laravel yang sudah terbukti (ZIP upload dashboard):
    ```
    bash -c "php artisan migrate --force --seed && php artisan storage:link && php -S 0.0.0.0:8080 -t public"
    ```
-   Migrasi + seeder dijalankan di runtime, bukan di build. `php artisan storage:link` wajib ada di Start command, karena tanpa symlink `public/storage` gambar jadwal tidak bisa dibuka (`/storage/jadwal/ka-00X.jpg` 404).
-5. Gambar: sejak v2, gambar jadwal adalah foto JPG asli di `storage/app/public/jadwal/ka-001.jpg` s.d. `ka-008.jpg` (ter-track di Git lewat `git add -f`, supaya ikut dalam ZIP `git archive`). Seeder memakai JPG itu kalau filenya ada dan hanya membuat placeholder SVG sebagai fallback kalau JPG-nya hilang.
+   Migrasi + seeder dijalankan di runtime, bukan di build. `php artisan storage:link` tetap ada di Start command untuk upload pengguna (gambar upload disimpan di `storage`), tetapi foto jadwal bawaan tidak lagi bergantung pada symlink itu.
+5. Gambar: sejak v3, foto JPG asli 8 jadwal ada di `public/jadwal/ka-001.jpg` s.d. `ka-008.jpg` (file asli di `public/`, dilayani langsung web server sebagai `/jadwal/ka-00X.jpg`). View memakai `asset('jadwal/' . basename($gambar))` kalau file itu ada di `public/jadwal/`, dan fallback ke `asset('storage/' . $gambar)` untuk gambar upload (`jadwal/upload-...`). Alasannya: symlink `public/storage` di Wasmer tidak melayani file (`/storage/jadwal/ka-00X.jpg` mengembalikan "Direct access forbidden"), jadi foto bawaan dipindah ke folder `public/` yang ter-track. Salinan JPG tetap ada di `storage/app/public/jadwal/` untuk kompatibilitas lokal. Seeder tidak berubah (gambar `jadwal/ka-00X.jpg`, tidak menimpa JPG).
 6. Redeploy, lalu buka situs dan cek beranda + login admin (`admin` / `admin123`).
 5. Redeploy, lalu buka situs dan cek beranda + login admin (`admin` / `admin123`).

@@ -22,7 +22,7 @@
         @forelse ($jadwal as $item)
             <tr>
                 <td>{{ $item->id_jadwal }}</td>
-                <td>@if ($item->gambar)<img src="{{ asset('storage/' . $item->gambar) }}" alt="{{ $item->nama_kereta }}" width="90">@else - @endif</td>
+                <td>@if ($item->gambar)<img src="{{ file_exists(public_path('jadwal/' . basename($item->gambar))) ? asset('jadwal/' . basename($item->gambar)) : asset('storage/' . $item->gambar) }}" alt="{{ $item->nama_kereta }}" width="90">@else - @endif</td>
                 <td>{{ $item->nama_kereta }}</td>
                 <td>{{ $item->stasiun_awal }} → {{ $item->stasiun_tujuan }}</td>
                 <td>{{ substr($item->waktu_keberangkatan, 0, 5) }}</td>

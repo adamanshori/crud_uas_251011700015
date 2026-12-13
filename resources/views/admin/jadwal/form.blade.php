@@ -44,6 +44,6 @@
     <input type="file" name="gambar" class="form-control @error('gambar') is-invalid @enderror" accept="image/*">
     @error('gambar')<div class="invalid-feedback">{{ $message }}</div>@enderror
     @isset($jadwal)
-        @if ($jadwal->gambar)<div class="mt-2"><img src="{{ asset('storage/' . $jadwal->gambar) }}" width="160" alt="Gambar saat ini"></div>@endif
+        @if ($jadwal->gambar)<div class="mt-2"><img src="{{ file_exists(public_path('jadwal/' . basename($jadwal->gambar))) ? asset('jadwal/' . basename($jadwal->gambar)) : asset('storage/' . $jadwal->gambar) }}" width="160" alt="Gambar saat ini"></div>@endif
     @endisset
 </div>

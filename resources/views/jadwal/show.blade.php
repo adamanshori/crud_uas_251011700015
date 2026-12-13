@@ -6,7 +6,7 @@
 <a href="{{ route('home') }}" class="btn btn-outline-secondary btn-sm mb-3">← Kembali ke Beranda</a>
 <div class="card shadow-sm">
     @if ($jadwal->gambar)
-        <img src="{{ asset('storage/' . $jadwal->gambar) }}" class="card-img-top" alt="{{ $jadwal->nama_kereta }}" style="max-height: 320px; object-fit: cover;">
+        <img src="{{ file_exists(public_path('jadwal/' . basename($jadwal->gambar))) ? asset('jadwal/' . basename($jadwal->gambar)) : asset('storage/' . $jadwal->gambar) }}" class="card-img-top" alt="{{ $jadwal->nama_kereta }}" style="max-height: 320px; object-fit: cover;">
     @endif
     <div class="card-body">
         <span class="badge bg-dark">{{ $jadwal->id_jadwal }}</span>

@@ -42,7 +42,7 @@
             <div class="col-md-6 col-lg-4">
                 <div class="card schedule-card h-100 shadow-sm">
                     @if ($item->gambar)
-                        <img src="{{ asset('storage/' . $item->gambar) }}" class="card-img-top" alt="{{ $item->nama_kereta }}" style="height: 180px; object-fit: cover;">
+                        <img src="{{ file_exists(public_path('jadwal/' . basename($item->gambar))) ? asset('jadwal/' . basename($item->gambar)) : asset('storage/' . $item->gambar) }}" class="card-img-top" alt="{{ $item->nama_kereta }}" style="height: 180px; object-fit: cover;">
                     @endif
                     <div class="card-body">
                         <div class="d-flex justify-content-between align-items-center mb-2">
