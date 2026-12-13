@@ -1,0 +1,18 @@
+kind: wasmer.io/App.v0
+name: crud-uas-251011700015
+owner: adamanshori28
+package: .
+env:
+  APP_NAME: crud_uas_251011700015
+  APP_ENV: production
+  APP_DEBUG: "false"
+  APP_URL: https://crud-uas-251011700015.wasmer.app
+  DB_CONNECTION: mysql
+  DB_HOST: ${DB_HOST}
+  DB_PORT: ${DB_PORT}
+  DB_DATABASE: ${DB_NAME}
+  DB_USERNAME: ${DB_USERNAME}
+  DB_PASSWORD: ${DB_PASSWORD}
+  SESSION_DRIVER: database
+  CACHE_STORE: database
+  QUEUE_CONNECTION: database
