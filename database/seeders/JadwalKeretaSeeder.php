@@ -10,8 +10,10 @@ class JadwalKeretaSeeder extends Seeder
 {
     /**
      * 8 jadwal kereta Eropa yang realistis.
-     * Harga tiket dalam Euro. Menggunakan foto asli (.jpg) di storage publik
-     * jika tersedia, atau membuat placeholder SVG lokal sebagai cadangan.
+     * Harga tiket dalam Euro. Gambar utama adalah foto JPG asli
+     * (storage/app/public/jadwal/ka-001.jpg s.d. ka-008.jpg, dikirim
+     * Adam); placeholder SVG lokal hanya dibuat sebagai fallback
+     * kalau file JPG-nya tidak ada di storage.
      */
     public function run(): void
     {
@@ -67,9 +69,12 @@ class JadwalKeretaSeeder extends Seeder
         ];
 
         foreach ($jadwal as $item) {
-            $fotoPath = 'jadwal/' . strtolower($item['id_jadwal']) . '.jpg';
-            $gambar = Storage::disk('public')->exists($fotoPath)
-                ? $fotoPath
+            // Pakai foto JPG asli kalau sudah ada di storage; jangan
+            // timpa dengan placeholder SVG. SVG hanya fallback kalau
+            // file JPG-nya belum ada (mis. deploy tanpa foto).
+            $jpgPath = 'jadwal/' . strtolower($item['id_jadwal']) . '.jpg';
+            $gambar = Storage::disk('public')->exists($jpgPath)
+                ? $jpgPath
                 : $this->buatGambarPlaceholder($item);
             JadwalKereta::updateOrCreate(
                 ['id_jadwal' => $item['id_jadwal']],

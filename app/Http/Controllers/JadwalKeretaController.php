@@ -12,7 +12,7 @@ class JadwalKeretaController extends Controller
     /** Daftar jadwal (admin). */
     public function index()
     {
-        $jadwal = JadwalKereta::orderBy('waktu_keberangkatan')->get();
+        $jadwal = JadwalKereta::orderBy('waktu_keberangkatan')->paginate(10);
         return view('admin.jadwal.index', compact('jadwal'));
     }
 
@@ -120,7 +120,7 @@ class JadwalKeretaController extends Controller
     /** Hapus file gambar lama (kecuali gambar bawaan seeder). */
     protected function hapusGambarLama(JadwalKereta $jadwal): void
     {
-        if ($jadwal->gambar && ! preg_match('/^jadwal\/ka-\d+\.(jpg|svg)$/i', $jadwal->gambar)) {
+        if ($jadwal->gambar && str_starts_with($jadwal->gambar, 'jadwal/upload-')) {
             Storage::disk('public')->delete($jadwal->gambar);
         }
     }

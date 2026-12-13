@@ -19,6 +19,9 @@
         <hr>
         <p class="mb-1"><strong>Harga Tiket:</strong> {{ $jadwal->hargaLabel() }} <span class="text-muted">(Euro)</span></p>
         <p class="text-muted small">Harga dapat berubah mengikuti ketersediaan kursi. Jadwal di atas adalah jadwal reguler harian.</p>
+        @auth
+            <a href="{{ route('admin.jadwal.edit', $jadwal->id_jadwal) }}" class="btn btn-warning">Edit Jadwal</a>
+        @endauth
     </div>
 </div>
 @endsection

@@ -92,10 +92,12 @@ Ikuti pola deploy Laravel yang sudah terbukti (ZIP upload dashboard):
    git archive --format=zip --output=..\crud_uas_251011700015-wasmer.zip HEAD
    ```
 2. Dashboard Wasmer → **Create App** → upload ZIP → nama app `crud-uas-251011700015` → aktifkan **MySQL** (managed database).
-3. Setelah app dibuat, buat secret `APP_KEY` dari `.env` lokal, lalu isi environment variable (lihat `app.yaml`): `APP_ENV=production`, `APP_DEBUG=false`, `APP_URL`, `DB_CONNECTION=mysql`, `DB_HOST/DB_PORT/DB_USERNAME/DB_PASSWORD` dari database Wasmer, `DB_DATABASE` mengikuti `DB_NAME` Wasmer (lihat `config/database.php`: `env('DB_DATABASE', env('DB_NAME', 'laravel'))`).
+3. Setelah app dibuat, buat secret `APP_KEY` dari `.env` lokal, lalu isi environment variable (lihat `app.yaml`): `APP_ENV=production`, `APP_DEBUG=false`, `APP_URL`, `DB_CONNECTION=mysql`, `DB_HOST/DB_PORT/DB_USERNAME/DB_PASSWORD` dari database Wasmer, `DB_DATABASE` mengikuti `DB_NAME` Wasmer (lihat `config/database.php`: `env('DB_DATABASE', env('DB_NAME', 'laravel'))`). Catatan: pada deploy 2026-12-14, placeholder `${DB_NAME}` di `app.yaml` tidak diterjemahkan Wasmer sehingga koneksi gagal (SQLSTATE 1044, database `${DB_NAME}`); solusinya isi `DB_DATABASE` di dashboard dengan nama database Wasmer yang sebenarnya (waktu itu `db_edec50c6`, cek lewat `wasmer app database list`).
 4. Start command:
    ```
-   bash -c "php artisan migrate --force --seed && php -S 0.0.0.0:8080 -t public"
+   bash -c "php artisan migrate --force --seed && php artisan storage:link && php -S 0.0.0.0:8080 -t public"
    ```
-   Migrasi + seeder dijalankan di runtime, bukan di build.
+   Migrasi + seeder dijalankan di runtime, bukan di build. `php artisan storage:link` wajib ada di Start command, karena tanpa symlink `public/storage` gambar jadwal tidak bisa dibuka (`/storage/jadwal/ka-00X.jpg` 404).
+5. Gambar: sejak v2, gambar jadwal adalah foto JPG asli di `storage/app/public/jadwal/ka-001.jpg` s.d. `ka-008.jpg` (ter-track di Git lewat `git add -f`, supaya ikut dalam ZIP `git archive`). Seeder memakai JPG itu kalau filenya ada dan hanya membuat placeholder SVG sebagai fallback kalau JPG-nya hilang.
+6. Redeploy, lalu buka situs dan cek beranda + login admin (`admin` / `admin123`).
 5. Redeploy, lalu buka situs dan cek beranda + login admin (`admin` / `admin123`).
