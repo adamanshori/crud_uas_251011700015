@@ -7,6 +7,9 @@ use Illuminate\Support\Facades\Route;
 
 // Halaman depan publik (tanpa login)
 Route::get('/', [HomeController::class, 'index'])->name('home');
+Route::get('/about', [HomeController::class, 'about'])->name('about');
+Route::get('/contact', [HomeController::class, 'contact'])->name('contact');
+Route::post('/contact', [HomeController::class, 'sendContact'])->name('contact.send');
 Route::get('/jadwal/{jadwal}', [JadwalKeretaController::class, 'show'])->name('jadwal.show');
 
 // Autentikasi (login username + password)

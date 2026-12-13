@@ -35,4 +35,38 @@ class HomeController extends Controller
 
         return view('home', compact('jadwal', 'stasiun'));
     }
+
+    /** Halaman About publik. */
+    public function about()
+    {
+        $totalJadwal = JadwalKereta::count();
+        return view('about', compact('totalJadwal'));
+    }
+
+    /** Halaman Contact publik. */
+    public function contact()
+    {
+        return view('contact');
+    }
+
+    /** Proses kirim pesan dari form Contact. */
+    public function sendContact(Request $request)
+    {
+        $data = $request->validate([
+            'nama' => 'required|string|max:100',
+            'email' => 'required|email|max:150',
+            'subjek' => 'required|string|max:150',
+            'pesan' => 'required|string|min:10|max:2000',
+        ], [
+            'nama.required' => 'Nama lengkap wajib diisi.',
+            'email.required' => 'Alamat email wajib diisi.',
+            'email.email' => 'Format alamat email tidak valid.',
+            'subjek.required' => 'Subjek pesan wajib diisi.',
+            'pesan.required' => 'Isi pesan wajib diisi.',
+            'pesan.min' => 'Isi pesan minimal 10 karakter.',
+        ]);
+
+        return redirect()->route('contact')
+            ->with('success', 'Terima kasih, ' . $data['nama'] . '! Pesan Anda mengenai "' . $data['subjek'] . '" telah kami terima.');
+    }
 }

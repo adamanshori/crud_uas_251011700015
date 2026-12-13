@@ -20,6 +20,7 @@
         .badge-train { background: var(--navy); }
         footer { color: #6c757d; }
     </style>
+    @stack('styles')
 </head>
 <body>
 <nav class="navbar navbar-expand-lg navbar-dark" style="background: var(--navy);">
@@ -29,8 +30,10 @@
             <span class="navbar-toggler-icon"></span>
         </button>
         <div class="collapse navbar-collapse" id="navMenu">
-            <ul class="navbar-nav ms-auto">
-                <li class="nav-item"><a class="nav-link" href="{{ route('home') }}">Beranda</a></li>
+            <ul class="navbar-nav ms-auto align-items-lg-center">
+                <li class="nav-item"><a class="nav-link {{ request()->routeIs('home') ? 'active fw-semibold' : '' }}" href="{{ route('home') }}">Beranda</a></li>
+                <li class="nav-item"><a class="nav-link {{ request()->routeIs('about') ? 'active fw-semibold' : '' }}" href="{{ route('about') }}">About</a></li>
+                <li class="nav-item"><a class="nav-link {{ request()->routeIs('contact') ? 'active fw-semibold' : '' }}" href="{{ route('contact') }}">Contact</a></li>
                 @auth
                     <li class="nav-item"><a class="nav-link" href="{{ route('admin.jadwal.index') }}">Kelola Jadwal</a></li>
                     <li class="nav-item"><a class="nav-link" href="{{ route('admin.jadwal.export-pdf') }}">Export PDF</a></li>
@@ -60,5 +63,6 @@
     <small>Jadwal Kereta Eropa — UAS Rekayasa Web &bull; Saiful Adam Anshori — NIM 251011700015 &bull; Kelas 03SIFE004</small>
 </footer>
 <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+@stack('scripts')
 </body>
 </html>
