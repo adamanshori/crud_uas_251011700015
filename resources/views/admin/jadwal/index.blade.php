@@ -17,7 +17,7 @@
 
 <div class="card shadow-sm">
     <div class="card-body table-responsive">
-        <table id="tabel-jadwal" class="table table-striped table-bordered align-middle w-100">
+        <table id="tabel-jadwal" class="table table-sm table-striped table-bordered align-middle w-100">
             <thead class="table-dark">
                 <tr>
                     <th>ID</th><th>Gambar</th><th>Nama Kereta</th><th>Rute</th>
@@ -28,7 +28,7 @@
                 @foreach ($jadwal as $item)
                     <tr>
                         <td>{{ $item->id_jadwal }}</td>
-                        <td>@if ($item->gambar)<img src="{{ file_exists(public_path('jadwal/' . basename($item->gambar))) ? asset('jadwal/' . basename($item->gambar)) : asset('storage/' . $item->gambar) }}" alt="{{ $item->nama_kereta }}" width="90" class="rounded">@else - @endif</td>
+                        <td>@if ($item->gambar)<img src="{{ file_exists(public_path('jadwal/' . basename($item->gambar))) ? asset('jadwal/' . basename($item->gambar)) : asset('storage/' . $item->gambar) }}" alt="{{ $item->nama_kereta }}" width="72" style="height: 46px; object-fit: cover;" class="rounded">@else - @endif</td>
                         <td>{{ $item->nama_kereta }}</td>
                         <td>{{ $item->stasiun_awal }} → {{ $item->stasiun_tujuan }}</td>
                         <td>{{ substr($item->waktu_keberangkatan, 0, 5) }}</td>

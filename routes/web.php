@@ -19,6 +19,7 @@ Route::post('/logout', [AuthController::class, 'logout'])->name('logout');
 
 // Area admin (wajib login)
 Route::middleware('auth')->prefix('admin')->name('admin.')->group(function () {
+    Route::get('/', fn () => redirect()->route('admin.jadwal.index'));
     Route::get('/jadwal/export-pdf', [JadwalKeretaController::class, 'exportPdf'])->name('jadwal.export-pdf');
     Route::resource('jadwal', JadwalKeretaController::class)->except(['show']);
 });
